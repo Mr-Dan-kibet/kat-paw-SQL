@@ -89,9 +89,7 @@ FINAL_PROJECT/
 
 5. **Seed the database** with sample data (optional):
    ```bash
-   cd lib
-   python seed.py
-   cd ..
+   python -m lib.seed
    ```
 
 ---
