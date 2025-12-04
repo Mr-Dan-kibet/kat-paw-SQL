@@ -1,21 +1,21 @@
-# lib/models/seed.py
+# lib/seed.py
 from datetime import date
-from main import Session
-from models.breeds import Breed
-from models.cats import Cat
-from models.owners import Owner
-from models.adoptions import Adoption
+from lib.main import Session
+from lib.models.breeds import Breed
+from lib.models.cats import Cat
+from lib.models.owners import Owner
+from lib.models.adoptions import Adoption
 
 session = Session()
 
-#  BREEDS 
+# BREEDS 
 breed1 = Breed(name="Siamese")
 breed2 = Breed(name="Persian")
 breed3 = Breed(name="Maine Coon")
 session.add_all([breed1, breed2, breed3])
 session.commit()
 
-#  CATS 
+# CATS 
 cat1 = Cat(cat_name="Luna", gender="Female", date_of_birth=date(2021, 5, 10), breed=breed1)
 cat2 = Cat(cat_name="Simba", gender="Male", date_of_birth=date(2020, 7, 3), breed=breed2)
 cat3 = Cat(cat_name="Milo", gender="Male", date_of_birth=date(2022, 3, 15), breed=breed3)
@@ -59,5 +59,4 @@ adoption2 = Adoption(
 
 session.add_all([adoption1, adoption2])
 session.commit()
-# Good practice for ending all sessions
-session.close() 
+session.close()
